@@ -1,0 +1,37 @@
+variables:
+  DOCKER_REGISTRY: 933916524267.dkr.ecr.us-east-1.amazonaws.com
+  AWS_REGION: us-east-1
+  IMAGE_NAME: digitalmoney
+  TAG_LATEST: $DOCKER_REGISTRY/$IMAGE_NAME:latest
+
+image: maven:latest
+
+stages:
+  - build
+  - release
+
+cache:
+  paths:
+    - Backend/api-users/target/
+
+build:
+  stage: build
+  script:
+    - mvn -f Backend/api-users/pom.xml clean install
+
+release:
+  image: docker:stable
+  stage: release
+  only:
+    - develop
+  services:
+    - docker:dind
+  before_script:
+    - apk add --no-cache python3 py3-pip
+    - pip3 install --no-cache-dir awscli
+  script:
+    - aws ecr get-login-password --region $AWS_REGION |
+      docker login --username AWS --password-stdin $DOCKER_REGISTRY
+    - docker build -t $TAG_LATEST Backend/api-users/
+    - docker push $TAG_LATEST
+

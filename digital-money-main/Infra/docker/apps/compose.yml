@@ -1,0 +1,191 @@
+networks:
+  backend: {}
+
+volumes:
+  mysql_data_accounts: {}
+  mysql_data_cards: {}
+  mysql_data_transactions: {}
+
+services:
+  
+  config-server:
+    image: config-server:latest
+    container_name: config-server
+    networks:
+      - backend
+    environment:
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
+    ports:
+      - 19999:9999
+
+  eureka-server:
+    image: eureka-server:latest
+    container_name: eureka-server
+    networks:
+      - backend
+    environment:
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
+      - CONFIG_SERVER=${CONFIG_SERVER}
+    depends_on:
+      config-server:
+        condition: service_healthy
+    ports:
+      - 18761:8761
+
+  mysql-accounts: 
+    image: bitnami/mysql:latest
+    container_name: mysql-accounts
+    networks:
+      - backend
+    volumes:
+      - mysql_data_accounts:/bitnami/mysql/data
+      - ./sql/accounts.sql:/docker-entrypoint-startdb.d/accounts.sql
+    environment:
+      - MYSQL_ROOT_USER=admin
+      - MYSQL_ROOT_PASSWORD=admin
+      - MYSQL_DATABASE=accounts_db
+      - MYSQL_USER=api-accounts
+      - MYSQL_PASSWORD=digital-money
+      - MYSQL_AUTHENTICATION_PLUGIN=mysql_native_password
+    healthcheck:
+      test: mysqladmin ping -u $$MYSQL_USER  --password=$$MYSQL_PASSWORD 2>&1 | grep 'mysqld is alive'
+      interval: 5s
+      retries: 20
+      start_period: 10s
+    ports:
+      - 5608:3306
+
+  mysql-cards: 
+    image: bitnami/mysql:latest
+    container_name: mysql-cards
+    networks:
+      - backend
+    volumes:
+      - mysql_data_cards:/bitnami/mysql/data
+      - ./sql/cards.sql:/docker-entrypoint-startdb.d/cards.sql
+    environment:
+      - MYSQL_ROOT_USER=admin
+      - MYSQL_ROOT_PASSWORD=admin
+      - MYSQL_DATABASE=cards_db
+      - MYSQL_USER=api-cards
+      - MYSQL_PASSWORD=digital-money
+      - MYSQL_AUTHENTICATION_PLUGIN=mysql_native_password
+    healthcheck:
+      test: mysqladmin ping -u $$MYSQL_USER  --password=$$MYSQL_PASSWORD 2>&1 | grep 'mysqld is alive'
+      interval: 5s
+      retries: 20
+      start_period: 10s
+    ports:
+      - 5610:3306
+
+  
+  mysql-transactions: 
+    image: bitnami/mysql:latest
+    container_name: mysql-transactions
+    networks:
+      - backend
+    volumes:
+      - mysql_data_transactions:/bitnami/mysql/data
+      - ./sql/transactions.sql:/docker-entrypoint-startdb.d/transactions.sql   # localización de ficheros a ejecutar
+    environment:
+      - MYSQL_ROOT_USER=admin
+      - MYSQL_ROOT_PASSWORD=admin
+      - MYSQL_DATABASE=transactions_db
+      - MYSQL_USER=api-transactions
+      - MYSQL_PASSWORD=digital-money
+      - MYSQL_AUTHENTICATION_PLUGIN=mysql_native_password
+    healthcheck:
+      test: mysqladmin ping -u $$MYSQL_USER  --password=$$MYSQL_PASSWORD 2>&1 | grep 'mysqld is alive'
+      interval: 5s
+      retries: 20
+      start_period: 10s
+    ports:
+      - 5612:3306
+
+  api-users:
+    image: api-users:latest
+    container_name: api-users
+    networks:
+      - backend
+    environment:
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
+      - EUREKA_SERVER=${EUREKA_SERVER}
+      - CONFIG_SERVER=${CONFIG_SERVER}
+    ports:
+      - 19091:9091
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+
+  api-accounts:
+    image: api-accounts:latest
+    container_name: api-accounts
+    networks:
+      - backend
+    environment:
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
+      - EUREKA_SERVER=${EUREKA_SERVER}
+      - CONFIG_SERVER=${CONFIG_SERVER}
+    ports:
+      - 19092:9092
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+      mysql-accounts:
+        condition: service_healthy
+  
+  api-cards:
+    image: api-cards:latest
+    container_name: api-cards
+    networks:
+      - backend
+    environment:
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
+      - EUREKA_SERVER=${EUREKA_SERVER}
+      - CONFIG_SERVER=${CONFIG_SERVER}
+    ports:
+      - 19093:9093
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+      mysql-cards:
+        condition: service_healthy
+        
+  api-transactions:
+    image: api-transactions:latest
+    container_name: api-transactions
+    networks:
+      - backend
+    environment:
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
+      - EUREKA_SERVER=${EUREKA_SERVER}
+      - CONFIG_SERVER=${CONFIG_SERVER}
+    ports:
+      - 19094:9999
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+      mysql-transactions:
+        condition: service_healthy
+
+
+  gateway-server:
+    image: gateway-server:latest
+    container_name: gateway-server
+    networks:
+      - backend
+    environment:
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
+      - EUREKA_SERVER=${EUREKA_SERVER}
+      - CONFIG_SERVER=${CONFIG_SERVER}
+    ports:
+      - 19090:9090
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+      api-users:
+        condition: service_healthy
+      api-cards:
+        condition: service_healthy
+      api-transactions:
+        condition: service_healthy

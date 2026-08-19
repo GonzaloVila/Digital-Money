@@ -1,0 +1,79 @@
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  backend: {}
+  frontend: {}
+      
+
+services:
+  mysql:
+    image: bitnami/mysql:8.0.30
+    volumes:
+      - mysql_data:/bitnami/mysql/data
+    networks:
+      - backend
+    ports:
+    - ${MYSQL_HOST_PORT:-3306}:3306       # Publicar puertos al host - SOLO EN DEV para poder ver la BD.... en PROD solo exponerlos con expose para que se expongan solo en la red interna (en lugar de red interna y host)
+    healthcheck:
+      test: ['CMD', '/opt/bitnami/scripts/mysql/healthcheck.sh']
+      interval: 15s
+      timeout: 5s
+      retries: 6
+    environment:
+      MYSQL_ROOT_USER: ${MYSQL_ROOT_USER:-root}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-keycloak}
+      MYSQL_USER: ${MYSQL_USER:-keycloak}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-password}
+
+  keycloak:
+    image: keycloak-local:latest
+    build: 
+      context: ./Keycloak
+    networks:
+      - backend
+      - frontend
+    volumes:
+      - ../../Backend/config/keycloak/digitalmoney:/opt/keycloak/themes/digitalmoney
+      - ../../Backend/config/keycloak/realms/local:/opt/keycloak/data/import
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${KEYCLOAK_CONTAINER_PORT}/realms/master"]
+      interval: 5s
+      retries: 20
+      start_period: 20s
+      timeout: 10s
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-change_me}
+      KC_DB: mysql
+      KC_DB_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-keycloak}
+      KC_DB_USERNAME: ${MYSQL_USER:-keycloak}
+      KC_DB_PASSWORD: ${MYSQL_PASSWORD:-password}
+      KC_HOSTNAME: ${KEYCLOAK_HOSTNAME:-localhost}
+      KC_HEALTH_ENABLED: true
+      KC_METRICS_ENABLED: true
+      KC_HTTP_PORT: ${KEYCLOAK_CONTAINER_PORT}
+      JAVA_OPTS: -Dkeycloak.profile=preview
+    ports:
+      - ${KEYCLOAK_HOST_PORT:-8080}:${KEYCLOAK_CONTAINER_PORT:-8080}
+    depends_on:
+        mysql:
+          condition: service_healthy
+    command: "start-dev --import-realm --features-disabled=admin2" # con Keycloak 19 pero interfaz 18.. pasamos el flag --features-disabled=admin2"
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    networks:
+      - backend
+    depends_on:
+        keycloak:
+          condition: service_healthy
+    ports:
+      - 1025:1025
+      - 8025:8025
+      
+
+

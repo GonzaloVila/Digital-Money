@@ -1,0 +1,8 @@
+[hosts_to_install_keycloak]
+44.202.84.41 ansible_user=ec2-user
+
+
+
+[private_hosts]
+10.0.10.213 ansible_user=ec2-user
+

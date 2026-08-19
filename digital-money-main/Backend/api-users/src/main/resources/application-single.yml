@@ -1,0 +1,64 @@
+server:
+  port: 9091
+
+digital-money:
+  keycloak:
+    realm: users
+    clientId: api-users
+    clientSecret: MgxyH9DEQBRXdG8cNN4vyVPTFEcObOH3
+    serverUrl: https://auth.digitalmoney.click
+    tokenEndpoint: ${digital-money.keycloak.serverUrl}/realms/${digital-money.keycloak.realm}/protocol/openid-connect/token
+  security:
+    seska-token: jhaodfowekkglfvsjlasd8342kdljaf0291209kfnaknowieur109023
+
+eureka:
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    serviceUrl:
+      defaultZone: ${EUREKA_SERVER:http://localhost:8761/eureka}
+  instance:
+    preferIpAddress: true
+
+spring:
+  cloud:
+    config:
+      discovery:
+        enabled: false
+  mail:
+    host: smtp.gmail.com
+    username: digitalhousemoney@gmail.com
+    password: fmughwkydtcfxupe
+    port: 587
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${digital-money.keycloak.serverUrl}/realms/users
+          jwk-set-uri: ${digital-money.keycloak.serverUrl}/realms/users/protocol/openid-connect/certs
+      client:
+        registration:
+          user:
+            client-id: ${digital-money.keycloak.clientId}
+            client-secret: ${digital-money.keycloak.clientSecret}
+            authorization-grant-type: client_credentials
+        provider:
+          user:
+            issuer-uri: ${digital-money.keycloak.serverUrl}/realms/users
+            jwk-set-uri: ${digital-money.keycloak.serverUrl}/realms/users/protocol/openid-connect/certs
+
+management:
+  endpoint:
+    health:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health

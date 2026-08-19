@@ -1,0 +1,14 @@
+package com.digitalmoney.apicards.internal.domains.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class AccountUserDTO {
+    private String value;
+}

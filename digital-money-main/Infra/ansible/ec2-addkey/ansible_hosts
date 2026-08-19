@@ -1,0 +1,7 @@
+[hosts_to_add_key]
+52.1.237.25
+
+
+[hosts_to_add_key:vars]
+ansible_ssh_common_args="-o StrictHostKeyChecking=no"
+

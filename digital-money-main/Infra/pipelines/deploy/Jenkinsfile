@@ -1,0 +1,112 @@
+pipeline {
+    agent any
+    options {
+        timeout(time: 5, unit: 'MINUTES')
+    }
+    stages {
+        stage('clean enviroment') {
+            steps('clean docker environment') {                
+                script {
+                    try {
+                        sh '''
+                            docker kill $(docker ps -q)
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** no hay contenedores corriendo ***********************************'
+                        '''
+                    }
+                }
+                script {
+                    try {
+                        sh '''
+                            docker rm $(docker ps -a -q)
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** no hay contenedores en stop ***********************************'
+                        '''
+                    }
+                }
+                script {
+                    try {
+                        sh '''
+                            docker rmi $(docker images -q)
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** no hay images ***********************************'
+                        '''
+                    }
+                }
+                script {
+                    try {
+                        sh '''
+                            docker volume rm $(docker volume ls)
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** no hay volumenes en stop ***********************************'
+                        '''
+                    }
+                }
+                script {
+                    try {
+                        sh '''
+                            docker system prune -af
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** fallo el prune de docker ***********************************'
+                        '''
+                    }
+                }
+            }
+        }
+        stage('deploy') {
+            steps('setup environment') {
+                script {
+                    try {
+                        sh '''
+                            rm -rf digital-money
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** no existe el directorio digital-money ***********************************'
+                        '''
+                    }
+                }
+                script {
+                    try {
+                        sh '''
+                            git clone https://JuanRojasC:glpat-hWoBxy3J9xH9MWPBTyUD@gitlab.com/repositorio_juan_rojas/digital-money.git
+                            cd digital-money/Infra/docker/apps
+                            git checkout -b ${branch} origin/${branch}
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** fallo el clonado del repositorio ***********************************'
+                        '''
+                    }
+                }
+                script {
+                    try {
+                        sh '''
+                            cd digital-money/Infra/docker/apps
+                            export DOCKER_BUILDKIT=1
+                            . /etc/profile.d/maven.sh
+                            make up
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** fallo el make up ***********************************'
+                            make clean-images
+                            make kill
+                            docker system prune -af
+                        '''
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,1 @@
+Este Dockerfile nos permite personalizar la imagen de Keycloak, para agregar o modificar configuraciones antes de crear la imagen a montar en el contenedor.

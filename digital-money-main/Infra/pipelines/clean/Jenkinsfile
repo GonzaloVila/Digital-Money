@@ -1,0 +1,64 @@
+pipeline {
+    agent any
+    stages {
+        stage('clean') {
+            steps('clean docker environment') {                
+                script {
+                    try {
+                        sh '''
+                            docker kill $(docker ps -q)
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** no hay contenederes corriendo ***********************************'
+                        '''
+                    }
+                }
+                script {
+                    try {
+                        sh '''
+                            docker rm $(docker ps -a -q)
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** no hay contenedores en stop ***********************************'
+                        '''
+                    }
+                }
+                script {
+                    try {
+                        sh '''
+                            docker rmi $(docker images -q)
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** no hay images ***********************************'
+                        '''
+                    }
+                }
+                script {
+                    try {
+                        sh '''
+                            docker volume rm $(docker volume ls)
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** no hay volumenes en stop ***********************************'
+                        '''
+                    }
+                }
+                script {
+                    try {
+                        sh '''
+                            docker system prune -af
+                        '''
+                    } catch (Exception e) {
+                        sh '''
+                            echo '*********************************** fallo el prune de docker ***********************************'
+                        '''
+                    }
+                }
+            }
+        }
+    }
+}

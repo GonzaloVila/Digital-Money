@@ -1,0 +1,72 @@
+server:
+  port: 9090
+
+digital-money:
+  keycloak:
+    realm: users
+    clientId: gateway-server
+    clientSecret: TEqYY5dysvRyCafd3SPjJ8voWHdSQwFN
+    serverUrl: https://auth.digitalmoney.click
+
+eureka:
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    serviceUrl:
+      defaultZone: ${EUREKA_SERVER:http://localhost:8761/eureka}
+  instance:
+    preferIpAddress: true
+
+management:
+  endpoint:
+    health:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: users-service
+          uri: lb://api-users
+          predicates:
+            - Path=/users/**
+          filters:
+            - TokenRelay
+        - id: accounts-service
+          uri: lb://api-accounts
+          predicates:
+            - Path=/accounts/**,/api/**
+          filters:
+            - TokenRelay
+        - id: cards-service
+          uri: lb://api-cards
+          predicates:
+            - Path=/cards/**
+          filters:
+            - TokenRelay
+        - id: transactions-service
+          uri: lb://api-transactions
+          predicates:
+            - Path=/transactions/**
+          filters:
+            - TokenRelay
+  security:
+    oauth2:
+        client:
+          registration:
+            user:
+              client-id: ${digital-money.keycloak.clientId}
+              client-secret: ${digital-money.keycloak.clientSecret}
+              authorization-grant-type: authorization_code
+              scope: email, profile, roles
+          provider:
+            user:
+              issuer-uri: ${digital-money.keycloak.serverUrl}/realms/users
+              jwk-set-uri: ${digital-money.keycloak.serverUrl}/realms/users/protocol/openid-connect/certs

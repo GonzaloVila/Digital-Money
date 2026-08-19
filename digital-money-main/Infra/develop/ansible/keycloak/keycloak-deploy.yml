@@ -1,0 +1,27 @@
+---
+
+- name: Deploying Keycloak
+  hosts: hosts_to_install_keycloak
+  connection: ssh
+
+  tasks:
+  - name: Copying docker-compose file
+    copy: src=../../compose.yml dest=~
+
+  - name: Copying .env
+    copy: src=../../.env dest=~
+
+  - name: Copying custom themes
+    copy: src=../../../../Backend/config dest=~
+
+  - name: Copying Keycloak Folder
+    copy: src=../../Keycloak dest=~
+
+#  - name: Login to ECR
+#    shell: aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 933916524267.dkr.ecr.us-east-1.amazonaws.com
+
+  - name: Running docker-compose
+    command: docker-compose -f compose.yml up --build --force-recreate -d
+      
+#  - name: Removing docker compose file
+#    command: sudo rm -f ~/home/ec2-user/compose.yml     

@@ -1,0 +1,26 @@
+server:
+  port: 9092
+
+eureka:
+  url: ${EUREKA_SERVER:http://eureka-server:8761/eureka}
+  appId: api-accounts
+  appName: api-accounts
+  localhost: 'false'
+
+digital-money:
+  keycloak:
+    realm: users
+    clientId: account
+    serverUrl: https://auth.digitalmoney.click
+    configUrl: ${digital-money.keycloak.serverUrl}/realms/${digital-money.keycloak.realm}
+
+application:
+  name: api-accounts
+
+datasource:
+  username: api-accounts
+  password: digital-money
+  hostname: mysql-accounts
+  port: 3306
+  db: accounts_db
+  url: ${datasource.username}:${datasource.password}@tcp(${datasource.hostname}:${datasource.port})/${datasource.db}

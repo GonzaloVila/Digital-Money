@@ -1,0 +1,52 @@
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  backend: {}
+  frontend: {}
+
+services:
+  mysql:
+    image: bitnami/mysql:8.0.30
+    volumes:
+      - mysql_data:/bitnami/mysql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ['CMD', '/opt/bitnami/scripts/mysql/healthcheck.sh']
+      interval: 15s
+      timeout: 5s
+      retries: 6
+    environment:
+      MYSQL_ROOT_USER: ${MYSQL_ROOT_USER}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+
+  keycloak:
+    image: keycloak-prod:latest
+    build: 
+      context: ./Keycloak
+    networks:
+      - backend
+      - frontend
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_DB_URL: jdbc:mysql://mysql:${MYSQL_CONTAINER_PORT}/${MYSQL_DATABASE}
+      KC_DB_USERNAME: ${MYSQL_USER}
+      KC_DB_PASSWORD: ${MYSQL_PASSWORD}
+      KC_HOSTNAME: ${KEYCLOAK_HOSTNAME}
+
+    ports:
+      - ${KEYCLOAK_HOST_PORT}:${KEYCLOAK_CONTAINER_PORT}
+    depends_on:
+        mysql:
+          condition: service_healthy
+    command: "start --optimized"
+      
+
+

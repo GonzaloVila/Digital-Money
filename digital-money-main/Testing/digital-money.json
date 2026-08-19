@@ -1,0 +1,1299 @@
+{
+	"info": {
+		"_postman_id": "d293800f-08a2-40e1-a90f-4b47f7ae7291",
+		"name": "Digital Money",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20155176"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Verify Email",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{users}}/users/verify-email?token=eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzckdqX0ZXb2s0ellCN0lUZXlzeFNJNXFrclpqbmYzdmNFUGFJYTBNRkZ3In0.eyJleHAiOjE2NjgxMTcwNTYsImlhdCI6MTY2ODExNjc1NiwianRpIjoiMWIzZWEwOTMtMDAzYi00YTU2LWE4ZjQtNTIzZjViMDhhZjYwIiwiaXNzIjoiaHR0cHM6Ly9hdXRoLmRpZ2l0YWxtb25leS5jbGljay9yZWFsbXMvdXNlcnMiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiNjQ1OWJhYjgtM2VhYS00MGE4LWIwMjQtNDE2MTAzOWVmYmE1IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiYXBpLXVzZXJzIiwic2Vzc2lvbl9zdGF0ZSI6IjI4YmVjZWU0LTMyYzctNDMwMC05NGYwLTVmYWM1YTA3YThkNiIsImFjciI6IjEiLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiIsImRlZmF1bHQtcm9sZXMtdXNlcnMiXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJzaWQiOiIyOGJlY2VlNC0zMmM3LTQzMDAtOTRmMC01ZmFjNWEwN2E4ZDYiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJjbGFyYSBjaWN1dHRpIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiY2xhcmFjaWN1dHRpIiwiZ2l2ZW5fbmFtZSI6ImNsYXJhIiwiZmFtaWx5X25hbWUiOiJjaWN1dHRpIiwiZW1haWwiOiJhcHBzanVhbnJvamFzQGdtYWlsLmNvbSJ9.fG9vL02eWmCK08kG6Uozf5TZb9P2QeLIuyBoT5uhy4naPPSInjWjVfRhXo0yvrrKVQ2xizfReJ6QQbhOlI4YbdoO07b8_chlw-aX4MeTF0vQTK60wlaWANqvInRakg8RgC-qfXD7tEGH5gVclaU9wJ49Pr6q4eXS_au-cwXNHrhk2Ir_EOpaemm0hdG2qw_NkUAXB3zqGoAXEoY1Qd10Go9Yff-KASqz85HmYW9K6X_hoglg90DWJJYgzZBNqJrrGby9h8-ITO0_gjyM8TaKuVyWVBwkYEjyu7v6T4Cplan-HxTkbTgdh93S34-sbWgVNIdGUmK1HBBv0aAepWqKag",
+							"host": [
+								"{{users}}"
+							],
+							"path": [
+								"users",
+								"verify-email"
+							],
+							"query": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzckdqX0ZXb2s0ellCN0lUZXlzeFNJNXFrclpqbmYzdmNFUGFJYTBNRkZ3In0.eyJleHAiOjE2NjgxMTcwNTYsImlhdCI6MTY2ODExNjc1NiwianRpIjoiMWIzZWEwOTMtMDAzYi00YTU2LWE4ZjQtNTIzZjViMDhhZjYwIiwiaXNzIjoiaHR0cHM6Ly9hdXRoLmRpZ2l0YWxtb25leS5jbGljay9yZWFsbXMvdXNlcnMiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiNjQ1OWJhYjgtM2VhYS00MGE4LWIwMjQtNDE2MTAzOWVmYmE1IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiYXBpLXVzZXJzIiwic2Vzc2lvbl9zdGF0ZSI6IjI4YmVjZWU0LTMyYzctNDMwMC05NGYwLTVmYWM1YTA3YThkNiIsImFjciI6IjEiLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiIsImRlZmF1bHQtcm9sZXMtdXNlcnMiXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJzaWQiOiIyOGJlY2VlNC0zMmM3LTQzMDAtOTRmMC01ZmFjNWEwN2E4ZDYiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJjbGFyYSBjaWN1dHRpIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiY2xhcmFjaWN1dHRpIiwiZ2l2ZW5fbmFtZSI6ImNsYXJhIiwiZmFtaWx5X25hbWUiOiJjaWN1dHRpIiwiZW1haWwiOiJhcHBzanVhbnJvamFzQGdtYWlsLmNvbSJ9.fG9vL02eWmCK08kG6Uozf5TZb9P2QeLIuyBoT5uhy4naPPSInjWjVfRhXo0yvrrKVQ2xizfReJ6QQbhOlI4YbdoO07b8_chlw-aX4MeTF0vQTK60wlaWANqvInRakg8RgC-qfXD7tEGH5gVclaU9wJ49Pr6q4eXS_au-cwXNHrhk2Ir_EOpaemm0hdG2qw_NkUAXB3zqGoAXEoY1Qd10Go9Yff-KASqz85HmYW9K6X_hoglg90DWJJYgzZBNqJrrGby9h8-ITO0_gjyM8TaKuVyWVBwkYEjyu7v6T4Cplan-HxTkbTgdh93S34-sbWgVNIdGUmK1HBBv0aAepWqKag"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "HealthCheck",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{users}}/users/health",
+							"host": [
+								"{{users}}"
+							],
+							"path": [
+								"users",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forgot Password",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{users}}/users/forgot-password?username=slaucerhenry",
+							"host": [
+								"{{users}}"
+							],
+							"path": [
+								"users",
+								"forgot-password"
+							],
+							"query": [
+								{
+									"key": "username",
+									"value": "slaucerhenry"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"if (responseBody.has('data')) {",
+									"    pm.collectionVariables.set(\"user_token\", jsonData[\"data\"][\"token\"]);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user\": \"appsjuanrojas@gmail.com\",\n    \"password\": \"123%Ls1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{users}}/users/login",
+							"host": [
+								"{{users}}"
+							],
+							"path": [
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{users}}/users/logout",
+							"host": [
+								"{{users}}"
+							],
+							"path": [
+								"users",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"henryslaucer\",\n    \"firstName\": \"Henry\",\n    \"lastName\": \"Slaucer\",\n    \"dni\": 123456,\n    \"email\": \"appsjuanrojas@gmail.com\",\n    \"phone\": \"+57-315-574-9876\",\n    \"password\": \"123%Ls1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{users}}/users/sign-up",
+							"host": [
+								"{{users}}"
+							],
+							"path": [
+								"users",
+								"sign-up"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"newPassword\": \"%Ls1234567\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{users}}/users/reset-password?token=eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzckdqX0ZXb2s0ellCN0lUZXlzeFNJNXFrclpqbmYzdmNFUGFJYTBNRkZ3In0.eyJleHAiOjE2Njg5NzMyMjEsImlhdCI6MTY2ODk3MTQyMSwianRpIjoiMmM2MGFkZjEtMTNkNy00MzQ2LThlMTAtMmIyZjU1ZTY3NTZlIiwiaXNzIjoiaHR0cHM6Ly9hdXRoLmRpZ2l0YWxtb25leS5jbGljay9yZWFsbXMvdXNlcnMiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiY2NjZjM2NjUtNjNlNy00NDVkLWExZWUtZjg1N2VlYTI1YjdlIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiYXBpLXVzZXJzIiwic2Vzc2lvbl9zdGF0ZSI6IjA1ZmEzNWJjLTI4MWYtNDE4MS1iN2Q4LWZiYmRlNzIwZDJiOSIsImFjciI6IjEiLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiIsImRlZmF1bHQtcm9sZXMtdXNlcnMiXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJzaWQiOiIwNWZhMzViYy0yODFmLTQxODEtYjdkOC1mYmJkZTcyMGQyYjkiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwibmFtZSI6IkhlbnJ5IFNsYXVjZXIiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzbGF1Y2VyaGVucnkiLCJnaXZlbl9uYW1lIjoiSGVucnkiLCJmYW1pbHlfbmFtZSI6IlNsYXVjZXIiLCJlbWFpbCI6ImFwcHNqdWFucm9qYXNAZ21haWwuY29tIn0.VZEvk8k1pu1IXpyQAMt0GQkPg-ypk5QiIndynhomCf7Zf_PFgSQn0zkc9kCkILck-eI2gG3sY3-7AWpwLEi4rYFnE3GdNXxlYHz3yNX8GIIUuwkAUNSOKQ76OD0QJjHKPfUG5olSNp5RgImhCXk0J6eHHRJCNu-e7lufLwOIKNMzlwcJu0jVDbnlIQM3VZakrWCsOa-QPFBhFg-EbhgtWlAWF8rdxuRno9sEXnblOk1-IxvBs4wB9SYrXAanH7k5_r-MXo3N_6lcO4bswtHN7e4jgr39AAug5U_B5OEGZIprmm6K8kNRDd3WK_54qVbe5bxhWGvkr2iH2lrW9pXdPA",
+							"host": [
+								"{{users}}"
+							],
+							"path": [
+								"users",
+								"reset-password"
+							],
+							"query": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzckdqX0ZXb2s0ellCN0lUZXlzeFNJNXFrclpqbmYzdmNFUGFJYTBNRkZ3In0.eyJleHAiOjE2Njg5NzMyMjEsImlhdCI6MTY2ODk3MTQyMSwianRpIjoiMmM2MGFkZjEtMTNkNy00MzQ2LThlMTAtMmIyZjU1ZTY3NTZlIiwiaXNzIjoiaHR0cHM6Ly9hdXRoLmRpZ2l0YWxtb25leS5jbGljay9yZWFsbXMvdXNlcnMiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiY2NjZjM2NjUtNjNlNy00NDVkLWExZWUtZjg1N2VlYTI1YjdlIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiYXBpLXVzZXJzIiwic2Vzc2lvbl9zdGF0ZSI6IjA1ZmEzNWJjLTI4MWYtNDE4MS1iN2Q4LWZiYmRlNzIwZDJiOSIsImFjciI6IjEiLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiIsImRlZmF1bHQtcm9sZXMtdXNlcnMiXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJzaWQiOiIwNWZhMzViYy0yODFmLTQxODEtYjdkOC1mYmJkZTcyMGQyYjkiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwibmFtZSI6IkhlbnJ5IFNsYXVjZXIiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzbGF1Y2VyaGVucnkiLCJnaXZlbl9uYW1lIjoiSGVucnkiLCJmYW1pbHlfbmFtZSI6IlNsYXVjZXIiLCJlbWFpbCI6ImFwcHNqdWFucm9qYXNAZ21haWwuY29tIn0.VZEvk8k1pu1IXpyQAMt0GQkPg-ypk5QiIndynhomCf7Zf_PFgSQn0zkc9kCkILck-eI2gG3sY3-7AWpwLEi4rYFnE3GdNXxlYHz3yNX8GIIUuwkAUNSOKQ76OD0QJjHKPfUG5olSNp5RgImhCXk0J6eHHRJCNu-e7lufLwOIKNMzlwcJu0jVDbnlIQM3VZakrWCsOa-QPFBhFg-EbhgtWlAWF8rdxuRno9sEXnblOk1-IxvBs4wB9SYrXAanH7k5_r-MXo3N_6lcO4bswtHN7e4jgr39AAug5U_B5OEGZIprmm6K8kNRDd3WK_54qVbe5bxhWGvkr2iH2lrW9pXdPA"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"slaucerhenry\",\n    \"firstName\": \"Henry\",\n    \"lastName\": \"Slaucer\",\n    \"dni\": 654321,\n    \"email\": \"appsjuanrojas@gmail.com\",\n    \"phone\": \"+57-315-574-9876\",\n    \"password\": \"123%Ls4321\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{users}}/users/update",
+							"host": [
+								"{{users}}"
+							],
+							"path": [
+								"users",
+								"update"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "keycloak",
+			"item": [
+				{
+					"name": "Get User by Username",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "client_id",
+									"value": "{{client_id}}",
+									"type": "text"
+								},
+								{
+									"key": "client_secret",
+									"value": "{{client_secret}}",
+									"type": "text"
+								},
+								{
+									"key": "subject_token",
+									"value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJzckdqX0ZXb2s0ellCN0lUZXlzeFNJNXFrclpqbmYzdmNFUGFJYTBNRkZ3In0.eyJleHAiOjE2Njc3ODk4ODgsImlhdCI6MTY2Nzc4OTU4OCwianRpIjoiYzkxNTVmNWItOTE4Yy00Nzc5LTgyYjEtZWViYTg0NGIxMWIzIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy91c2VycyIsImF1ZCI6WyJyZWFsbS1tYW5hZ2VtZW50IiwiYWNjb3VudCJdLCJzdWIiOiI5ZWExZjYxYi1mMjM1LTQyZGItOTA4MC01NTM1YzU0MTFlY2EiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJhcGktdXNlcnMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwidW1hX2F1dGhvcml6YXRpb24iLCJkZWZhdWx0LXJvbGVzLXVzZXJzIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsicmVhbG0tbWFuYWdlbWVudCI6eyJyb2xlcyI6WyJ2aWV3LWlkZW50aXR5LXByb3ZpZGVycyIsInZpZXctcmVhbG0iLCJtYW5hZ2UtaWRlbnRpdHktcHJvdmlkZXJzIiwiaW1wZXJzb25hdGlvbiIsInJlYWxtLWFkbWluIiwiY3JlYXRlLWNsaWVudCIsIm1hbmFnZS11c2VycyIsInF1ZXJ5LXJlYWxtcyIsInZpZXctYXV0aG9yaXphdGlvbiIsInF1ZXJ5LWNsaWVudHMiLCJxdWVyeS11c2VycyIsIm1hbmFnZS1ldmVudHMiLCJtYW5hZ2UtcmVhbG0iLCJ2aWV3LWV2ZW50cyIsInZpZXctdXNlcnMiLCJ2aWV3LWNsaWVudHMiLCJtYW5hZ2UtYXV0aG9yaXphdGlvbiIsIm1hbmFnZS1jbGllbnRzIiwicXVlcnktZ3JvdXBzIl19LCJhcGktdXNlcnMiOnsicm9sZXMiOlsidW1hX3Byb3RlY3Rpb24iXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsImNsaWVudElkIjoiYXBpLXVzZXJzIiwiY2xpZW50SG9zdCI6IjE3Mi4yNi4wLjEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6InNlcnZpY2UtYWNjb3VudC1hcGktdXNlcnMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjI2LjAuMSJ9.FVSFtHNcrUfRQ5sFLiEJtJQczONzolXu5I42C76rVPFz-JGT9INdwTAelUsHAxhOr2AgnD89fcKM-iqnN5qWHrEcPbulwmMqmOAlUXvxMevmXuzvC-XEVMUBU72FSTQM5NUkT9W6OCqTtQ4vihW82odRsJcRqHjwRvijCC4aPSDW1ZPolSkOKR-yh6TjtuQQoiTwCA6NZJSXpRJvp-37YE_2Uk1M7Y4LXa5Avdhm5sgsTqKfHgB_gJ5zc6jhiPKFs1YDgDZ0cRFAdVwvzLY-_IL7ljUUi1ZnGyKAiSXSC_9OwosiQV6dy5nMn-mZ6bLuS6f43nnPqAqTN1MXQ3-JJA",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{keycloak}}/admin/realms/users/users?username=claracicutti&exact=true",
+							"host": [
+								"{{keycloak}}"
+							],
+							"path": [
+								"admin",
+								"realms",
+								"users",
+								"users"
+							],
+							"query": [
+								{
+									"key": "username",
+									"value": "claracicutti"
+								},
+								{
+									"key": "exact",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Impersonate User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "client_id",
+									"value": "{{client_id}}",
+									"type": "text"
+								},
+								{
+									"key": "client_secret",
+									"value": "{{client_secret}}",
+									"type": "text"
+								},
+								{
+									"key": "requested_subject",
+									"value": "2a1e92f3-13f3-492f-b231-f7fd5fa0a1dd",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "urn:ietf:params:oauth:grant-type:token-exchange",
+									"type": "text"
+								},
+								{
+									"key": "subject_token",
+									"value": "{{admin_token}}",
+									"type": "text"
+								},
+								{
+									"key": "requested_token_type",
+									"value": "urn:ietf:params:oauth:token-type:access_token",
+									"type": "text"
+								},
+								{
+									"key": "audience",
+									"value": "target-client",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{keycloak}}/realms/users/protocol/openid-connect/token",
+							"host": [
+								"{{keycloak}}"
+							],
+							"path": [
+								"realms",
+								"users",
+								"protocol",
+								"openid-connect",
+								"token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Admin Token",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"pm.collectionVariables.set(\"admin_token\", jsonData[\"access_token\"]);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "client_id",
+									"value": "{{client_id}}",
+									"type": "text"
+								},
+								{
+									"key": "client_secret",
+									"value": "{{client_secret}}",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{keycloak}}/realms/users/protocol/openid-connect/token",
+							"host": [
+								"{{keycloak}}"
+							],
+							"path": [
+								"realms",
+								"users",
+								"protocol",
+								"openid-connect",
+								"token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Accounts",
+			"item": [
+				{
+					"name": "HealthCheck Accounts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{accounts}}/accounts/health",
+							"host": [
+								"{{accounts}}"
+							],
+							"path": [
+								"accounts",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account By ID",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "value",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{accounts}}/accounts/id",
+							"host": [
+								"{{accounts}}"
+							],
+							"path": [
+								"accounts",
+								"id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account By CVU",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "value",
+									"value": "8403857375940353830475",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{accounts}}/accounts/cvu",
+							"host": [
+								"{{accounts}}"
+							],
+							"path": [
+								"accounts",
+								"cvu"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account By User",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{accounts}}/accounts/user",
+							"host": [
+								"{{accounts}}"
+							],
+							"path": [
+								"accounts",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Account",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{accounts}}/accounts/create",
+							"host": [
+								"{{accounts}}"
+							],
+							"path": [
+								"accounts",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Alias",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "account_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "alias",
+									"value": "sock.tabletree.tenet",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{accounts}}/accounts/alias",
+							"host": [
+								"{{accounts}}"
+							],
+							"path": [
+								"accounts",
+								"alias"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Balance By cvu",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "seska-token",
+								"value": "jhaodfowekkglfvsjlasd8342kdljaf0291209kfnaknowieur109023",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "user_id",
+									"value": "34869d1e-4f17-4760-aabb-fedeac3265b7",
+									"type": "text"
+								},
+								{
+									"key": "account_cvu",
+									"value": "8403857375940353830475",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "100",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{accounts}}/accounts/balance",
+							"host": [
+								"{{accounts}}"
+							],
+							"path": [
+								"accounts",
+								"balance"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Status",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "seska-token",
+								"value": "jhaodfowekkglfvsjlasd8342kdljaf0291209kfnaknowieur109023",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "value",
+									"value": "34869d1e-4f17-4760-aabb-fedeac3265b7",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{accounts}}/accounts/active",
+							"host": [
+								"{{accounts}}"
+							],
+							"path": [
+								"accounts",
+								"active"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cards",
+			"item": [
+				{
+					"name": "HealthCheck Cards",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{cards}}/cards/health",
+							"host": [
+								"{{cards}}"
+							],
+							"path": [
+								"cards",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Card By ID",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "card_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{cards}}/cards/card",
+							"host": [
+								"{{cards}}"
+							],
+							"path": [
+								"cards",
+								"card"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Post All Cards",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "account_id",
+									"value": "1",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{cards}}/cards/all",
+							"host": [
+								"{{cards}}"
+							],
+							"path": [
+								"cards",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Card By ID",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "card_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{cards}}/cards/delete",
+							"host": [
+								"{{cards}}"
+							],
+							"path": [
+								"cards",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Card",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "number",
+									"value": "4737170055122043",
+									"type": "text"
+								},
+								{
+									"key": "date_expired",
+									"value": "10-2026",
+									"type": "text"
+								},
+								{
+									"key": "cvv",
+									"value": "346",
+									"type": "text"
+								},
+								{
+									"key": "dni",
+									"value": "37294839",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{cards}}/cards/create",
+							"host": [
+								"{{cards}}"
+							],
+							"path": [
+								"cards",
+								"create"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Transactions",
+			"item": [
+				{
+					"name": "HealthCheck Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{transactions}}/transactions/health",
+							"host": [
+								"{{transactions}}"
+							],
+							"path": [
+								"transactions",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Post Create Transference",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"destiny_account\": \"2738439378273047582047\",\n    \"description\": \"test transference\",\n    \"amount\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{transactions}}/transactions/transference",
+							"host": [
+								"{{transactions}}"
+							],
+							"path": [
+								"transactions",
+								"transference"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Post Create Debin",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"debit_card_id\": 1,\n    \"description\": \"test debin\",\n    \"amount\": 1000\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{transactions}}/transactions/debin",
+							"host": [
+								"{{transactions}}"
+							],
+							"path": [
+								"transactions",
+								"debin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Post Get Transactions",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{transactions}}/transactions",
+							"host": [
+								"{{transactions}}"
+							],
+							"path": [
+								"transactions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Post Get Transferences",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{transactions}}/transactions/transferences",
+							"host": [
+								"{{transactions}}"
+							],
+							"path": [
+								"transactions",
+								"transferences"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Post Get Transaction By Id",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept-encoding": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "value",
+									"value": "6901726822950025391",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{transactions}}/transactions/transaction/id",
+							"host": [
+								"{{transactions}}"
+							],
+							"path": [
+								"transactions",
+								"transaction",
+								"id"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Login User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = JSON.parse(responseBody);",
+							"pm.collectionVariables.set(\"user_token\", jsonData[\"data\"][\"token\"]);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"user\": \"testuser@digitalmoney.com\",\n    \"password\": \"testuser\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base}}/users/login",
+					"host": [
+						"{{base}}"
+					],
+					"path": [
+						"users",
+						"login"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"const clientId = \"api-users\"",
+					"const clientSecret = \"MgxyH9DEQBRXdG8cNN4vyVPTFEcObOH3\"",
+					"const host = \"http://107.22.60.198\"",
+					"const keycloak = \"auth.digitalmoney.click\"",
+					"const base = `${host}:19091`",
+					"const port = \"1909\"",
+					"const users = `${host}:${port}0`",
+					"const accounts = `${host}:${port}0`",
+					"const cards = `${host}:${port}0`",
+					"const transactions = `${host}:${port}0`",
+					"",
+					"pm.collectionVariables.set(\"host\", host);",
+					"pm.collectionVariables.set(\"base\", base);",
+					"pm.collectionVariables.set(\"keycloak\", keycloak);",
+					"pm.collectionVariables.set(\"port\", port);",
+					"pm.collectionVariables.set(\"users\", users);",
+					"pm.collectionVariables.set(\"accounts\", accounts);",
+					"pm.collectionVariables.set(\"cards\", cards);",
+					"pm.collectionVariables.set(\"transactions\", transactions);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base",
+			"value": "http://backend.digitalmoney.click:19090",
+			"type": "string"
+		},
+		{
+			"key": "host",
+			"value": "http://backend.digitalmoney.click",
+			"type": "string"
+		},
+		{
+			"key": "port",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "keycloak",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "admin_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "client_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "client_secret",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "users",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "accounts",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "cards",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "transactions",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
